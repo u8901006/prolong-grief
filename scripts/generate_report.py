@@ -337,7 +337,7 @@ def generate_html(analysis: dict) -> str:
     keywords_html = "".join(f'<span class="keyword">{k}</span>' for k in keywords)
     topic_bars_html = ""
     if topic_dist:
-        max_count = max(topic_dist.values()) if topic_dist else 1
+        max_count = max(topic_dist.values(), default=0) or 1
         for topic, count in topic_dist.items():
             width_pct = int((count / max_count) * 100)
             topic_bars_html += f"""
